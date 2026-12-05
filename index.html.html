@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hammad Production | Luxury Wedding & Event Studio - Gujrat</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#F3E5AB',
+                            400: '#E5C158',
+                            500: '#D4AF37',
+                            600: '#AA8C2C',
+                            700: '#806921',
+                        },
+                        obsidian: {
+                            950: '#09090B',
+                            900: '#121215',
+                            800: '#1C1C21',
+                            700: '#27272E',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian-950 text-stone-200 font-sans antialiased selection:bg-gold-500 selection:text-obsidian-950 overflow-x-hidden">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Navigation Header -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian-950/80 backdrop-blur-md border-b border-stone-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian-950 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-camera-retro text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-wide text-white block leading-none">HAMMAD</span>
+                        <span class="text-[10px] tracking-[0.28em] text-gold-400 uppercase font-semibold block mt-1">Production</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="text-sm font-medium text-stone-300 hover:text-gold-400 transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-stone-300 hover:text-gold-400 transition-colors">Services</a>
+                    <a href="#portfolio" class="text-sm font-medium text-stone-300 hover:text-gold-400 transition-colors">Portfolio</a>
+                    <a href="#packages" class="text-sm font-medium text-stone-300 hover:text-gold-400 transition-colors">Packages</a>
+                    <a href="#contact" class="text-sm font-medium text-stone-300 hover:text-gold-400 transition-colors">Studio</a>
+                </nav>
+
+                <!-- Desktop CTA -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="tel:0335603422" class="text-xs font-medium text-stone-300 hover:text-gold-400 px-3 py-2 rounded-xl border border-stone-800 hover:border-gold-500/40 transition-all">
+                        <i class="fa-solid fa-phone text-gold-400 mr-1.5"></i>0335-603422
+                    </a>
+                    <a href="#booking" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-semibold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+                        Book Event
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-3 rounded-xl bg-obsidian-800 text-stone-200 hover:text-gold-400 focus:outline-none">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-obsidian-900 border-b border-stone-800 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-obsidian-800 hover:text-gold-400">Home</a>
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-obsidian-800 hover:text-gold-400">Services</a>
+            <a href="#portfolio" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-obsidian-800 hover:text-gold-400">Portfolio</a>
+            <a href="#packages" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-obsidian-800 hover:text-gold-400">Packages</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-stone-200 hover:bg-obsidian-800 hover:text-gold-400">Studio Location</a>
+            <div class="pt-3 flex flex-col gap-2">
+                <a href="#booking" class="mobile-nav-link w-full text-center py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm">
+                    Book Your Wedding Date
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Ambient Background Image with Dark Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/121215/D4AF37?text=Hammad+Production+Gujrat';" 
+                 alt="Royal Wedding Cinematography" 
+                 class="w-full h-full object-cover object-center opacity-35 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/75 to-obsidian-950/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian-800/90 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wider uppercase mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+                    Premier Wedding Studio • Railway Road, Gujrat
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] mb-6">
+                    Turning Royal Weddings Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300 italic">Timeless Cinema</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-stone-300 leading-relaxed mb-8 max-w-2xl">
+                    At <strong class="text-white">Hammad Production</strong>, we craft bespoke wedding photography, 4K aerial drone films, and full-scale event management across Gujrat and Pakistan. From intimate Mehndi nights to grand Barat & Walima celebrations, every frame tells your story.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                    <a href="#booking" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-center text-base shadow-xl shadow-gold-500/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        Check Date & Book Now
+                    </a>
+                    <a href="#portfolio" class="px-8 py-4 rounded-2xl bg-obsidian-800/90 hover:bg-obsidian-700 text-white border border-stone-700 font-semibold text-center text-base transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play text-gold-400 text-xs"></i>
+                        Explore Our Work
+                    </a>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-12 pt-8 border-t border-stone-800/80 max-w-xl">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-4xl font-bold text-gold-400">350+</p>
+                        <p class="text-xs sm:text-sm text-stone-400 mt-1">Weddings Filmed</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-4xl font-bold text-gold-400">4K HDR</p>
+                        <p class="text-xs sm:text-sm text-stone-400 mt-1">Cinema & Drones</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-4xl font-bold text-gold-400">100%</p>
+                        <p class="text-xs sm:text-sm text-stone-400 mt-1">On-Time Delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-obsidian-900 border-t border-stone-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-[0.25em] text-gold-400 uppercase">Our Expertise</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">Complete Wedding Production</h2>
+                <p class="text-stone-400 text-sm sm:text-base">Everything you need under one roof at our Railway Road Gujrat studio—combining artistic storytelling with cutting-edge cinema gear.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="p-7 rounded-3xl bg-obsidian-800/70 border border-stone-800 hover:border-gold-500/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-white mb-3">Cinematic Wedding Films</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Full-length documentary films, emotional bridal highlights, and next-day social media teasers shot on cinema-grade Sony & RED rigs.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-7 rounded-3xl bg-obsidian-800/70 border border-stone-800 hover:border-gold-500/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-white mb-3">Editorial Bridal Portraits</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Magazine-style couple shoots, candid family emotions, and handcrafted luxury Italian leather wedding albums.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-7 rounded-3xl bg-obsidian-800/70 border border-stone-800 hover:border-gold-500/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-helicopter"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-white mb-3">4K Aerial Drone Coverage</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Breathtaking aerial perspectives of grand Barat entrances, marquee venues across Gujrat, and outdoor destination shoots.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="p-7 rounded-3xl bg-obsidian-800/70 border border-stone-800 hover:border-gold-500/40 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold-500/20 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-white mb-3">Event Decor & Planning</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed">Bespoke floral stages, warm ambient lighting design, sound systems, and complete multi-day wedding coordination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-obsidian-950 border-t border-stone-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold tracking-[0.25em] text-gold-400 uppercase">Visual Stories</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2">Curated Wedding Gallery</h2>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="portfolioFilters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs font-semibold bg-gold-500 text-obsidian-950 transition-all">All Events</button>
+                    <button data-filter="barat" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-800 text-stone-300 hover:text-white border border-stone-700 transition-all">Barat & Nikkah</button>
+                    <button data-filter="mehndi" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-800 text-stone-300 hover:text-white border border-stone-700 transition-all">Mehndi & Mayun</button>
+                    <button data-filter="walima" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-800 text-stone-300 hover:text-white border border-stone-700 transition-all">Walima Reception</button>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item 1 -->
+                <div class="portfolio-item group relative rounded-3xl overflow-hidden bg-obsidian-900 border border-stone-800 aspect-[4/5] cursor-pointer" data-category="barat" onclick="openLightbox('Royal Barat Entrance', 'Grand Marquee, Gujrat • Cinematic Coverage', 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1C1C21/D4AF37?text=Royal+Barat+Story';" 
+                         alt="Royal Barat" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] font-semibold uppercase">Barat & Nikkah</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-2">Royal Barat Entrance</h3>
+                        <p class="text-xs text-stone-300 mt-1">Gujrat • Full Cinema & Drone</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="portfolio-item group relative rounded-3xl overflow-hidden bg-obsidian-900 border border-stone-800 aspect-[4/5] cursor-pointer" data-category="mehndi" onclick="openLightbox('Vibrant Mehndi Night', 'Bhimber Road Venue, Gujrat • Editorial & Highlights', 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1C1C21/D4AF37?text=Mehndi+Celebration';" 
+                         alt="Mehndi Celebration" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] font-semibold uppercase">Mehndi & Mayun</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-2">Vibrant Mehndi Night</h3>
+                        <p class="text-xs text-stone-300 mt-1">Gujrat • Candid & Dance Highlights</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="portfolio-item group relative rounded-3xl overflow-hidden bg-obsidian-900 border border-stone-800 aspect-[4/5] cursor-pointer" data-category="walima" onclick="openLightbox('Golden Hour Walima', 'Royal Palm Lawn, Gujrat • Couple Portraits', 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1C1C21/D4AF37?text=Walima+Portraits';" 
+                         alt="Walima Reception" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] font-semibold uppercase">Walima Reception</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-2">Golden Hour Walima</h3>
+                        <p class="text-xs text-stone-300 mt-1">Gujrat • Couple Editorial Shoot</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="portfolio-item group relative rounded-3xl overflow-hidden bg-obsidian-900 border border-stone-800 aspect-[4/5] cursor-pointer" data-category="barat" onclick="openLightbox('Sacred Nikkah Moments', 'Central Mosque & Banquet, Gujrat', 'https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1C1C21/D4AF37?text=Sacred+Nikkah';" 
+                         alt="Nikkah Ceremony" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] font-semibold uppercase">Barat & Nikkah</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-2">Sacred Nikkah Moments</h3>
+                        <p class="text-xs text-stone-300 mt-1">Gujrat • Intimate Storytelling</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="portfolio-item group relative rounded-3xl overflow-hidden bg-obsidian-900 border border-stone-800 aspect-[4/5] cursor-pointer" data-category="walima" onclick="openLightbox('Grand Stage & Floral Decor', 'Custom Event Production by Hammad', 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1C1C21/D4AF37?text=Event+Stage+Decor';" 
+                         alt="Luxury Decor" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] font-semibold uppercase">Walima Reception</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-2">Grand Stage & Floral Decor</h3>
+                        <p class="text-xs text-stone-300 mt-1">Full Event Design & Lighting</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="portfolio-item group relative rounded-3xl overflow-hidden bg-obsidian-900 border border-stone-800 aspect-[4/5] cursor-pointer" data-category="mehndi" onclick="openLightbox('Bridal Detail & Jewelry', 'Macro Fine-Art Photography', 'https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=1000&q=80')">
+                    <img src="https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=800&q=80" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x1000/1C1C21/D4AF37?text=Bridal+Portraits';" 
+                         alt="Bridal Details" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-obsidian-950/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-300 text-[11px] font-semibold uppercase">Mehndi & Mayun</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-2">Bridal Fine-Art Portraits</h3>
+                        <p class="text-xs text-stone-300 mt-1">Signature Studio & Outdoor Session</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-20 bg-obsidian-900 border-t border-stone-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-[0.25em] text-gold-400 uppercase">Transparent Pricing</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-2 mb-4">Signature Wedding Packages</h2>
+                <p class="text-stone-400 text-sm sm:text-base">Select a package to automatically pre-fill your booking inquiry below, or customize a plan tailored to your wedding schedule.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                <!-- Silver Package -->
+                <div class="rounded-3xl bg-obsidian-800/80 border border-stone-800 p-8 flex flex-col justify-between hover:border-stone-700 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-stone-400">Single Day</span>
+                            <span class="px-3 py-1 rounded-full bg-obsidian-950 text-stone-300 text-xs font-medium">Essential</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-white">Silver Elegance</h3>
+                        <div class="mt-4 mb-6 pb-6 border-b border-stone-700/80">
+                            <span class="text-3xl font-bold text-gold-400">PKR 85,000</span>
+                            <span class="text-xs text-stone-400 block mt-1">Ideal for Nikkah, Engagement, or Single Event</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-300 mb-8">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>1 Senior Photographer & 1 Videographer</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>Full HD Event Film + 3-Min Highlight Teaser</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>250+ Color-Graded High-Res Digital Photos</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>1 Luxury Printed Photo Album (20 Sheets)</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Silver Elegance (PKR 85,000)')" class="w-full py-3.5 rounded-2xl bg-obsidian-950 hover:bg-gold-500 text-white hover:text-obsidian-950 border border-stone-700 hover:border-gold-500 font-semibold text-sm transition-all">
+                        Select Silver Package
+                    </button>
+                </div>
+
+                <!-- Royal Gold Package (Featured) -->
+                <div class="rounded-3xl bg-gradient-to-b from-obsidian-800 to-obsidian-950 border-2 border-gold-500 p-8 flex flex-col justify-between relative shadow-2xl shadow-gold-500/10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 text-xs font-bold uppercase tracking-wider shadow-lg">
+                        Most Popular in Gujrat
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-400">2 Days Coverage</span>
+                            <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 text-xs font-medium">Barat + Walima</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-white">Royal Gold Cinema</h3>
+                        <div class="mt-4 mb-6 pb-6 border-b border-stone-700/80">
+                            <span class="text-3xl font-bold text-gold-400">PKR 165,000</span>
+                            <span class="text-xs text-stone-400 block mt-1">Complete 2-Day Wedding Production</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-200 mb-8">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>2 Photographers + 2 Cinema Videographers</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span><strong>4K Aerial Drone</strong> Coverage on Both Days</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>4K Cinematic Trailer + Full Documentary Edit</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>Dedicated Outdoor Bridal & Couple Shoot</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>2 Imported Italian Leather Storybooks + USB Box</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Royal Gold Cinema (PKR 165,000)')" class="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all">
+                        Select Royal Gold Package
+                    </button>
+                </div>
+
+                <!-- Imperial Platinum Package -->
+                <div class="rounded-3xl bg-obsidian-800/80 border border-stone-800 p-8 flex flex-col justify-between hover:border-stone-700 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-widest text-stone-400">3 Days Grand</span>
+                            <span class="px-3 py-1 rounded-full bg-obsidian-950 text-stone-300 text-xs font-medium">All-Inclusive</span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-bold text-white">Imperial Signature</h3>
+                        <div class="mt-4 mb-6 pb-6 border-b border-stone-700/80">
+                            <span class="text-3xl font-bold text-gold-400">PKR 260,000</span>
+                            <span class="text-xs text-stone-400 block mt-1">Mehndi + Barat + Walima Full Production</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-stone-300 mb-8">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>Full 6-Member Crew Directed by Hammad Aziz</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>4K Drone + Gimbal + Studio Lighting Setup</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>Same-Day Edit (SDE) Teaser Screened at Walima</span></li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold-400 mt-1"></i><span>3 Luxury Albums + Framed Canvas Wall Portrait</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPackage('Imperial Signature (PKR 260,000)')" class="w-full py-3.5 rounded-2xl bg-obsidian-950 hover:bg-gold-500 text-white hover:text-obsidian-950 border border-stone-700 hover:border-gold-500 font-semibold text-sm transition-all">
+                        Select Imperial Package
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Wedding Event Booking System -->
+    <section id="booking" class="py-20 bg-obsidian-950 border-t border-stone-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Left Column: Booking Form -->
+                <div class="lg:col-span-7 bg-obsidian-900 border border-stone-800 rounded-3xl p-6 sm:p-10 shadow-xl">
+                    <span class="text-xs font-bold tracking-[0.25em] text-gold-400 uppercase">Reserve Your Date</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2 mb-2">Book Your Wedding Event</h2>
+                    <p class="text-stone-400 text-sm mb-8">Fill out your event details below to reserve your date in our studio schedule and send an instant booking request directly to <span class="text-gold-400">hammadaziz781@gmail.com</span> or WhatsApp.</p>
+
+                    <form id="weddingBookingForm" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Full Name *</label>
+                                <input type="text" id="clientName" required placeholder="e.g., Bilal Ahmed"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-stone-700 text-white placeholder-stone-500 focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                            </div>
+                            <div>
+                                <label for="clientPhone" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Phone / WhatsApp *</label>
+                                <input type="tel" id="clientPhone" required placeholder="e.g., 0300-1234567"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-stone-700 text-white placeholder-stone-500 focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="eventType" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Event Type *</label>
+                                <select id="eventType" required
+                                        class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-stone-700 text-white focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                                    <option value="Full Wedding (Mehndi + Barat + Walima)">Full Wedding (Mehndi + Barat + Walima)</option>
+                                    <option value="Barat & Walima (2 Days)">Barat & Walima (2 Days)</option>
+                                    <option value="Barat Ceremony">Barat Ceremony</option>
+                                    <option value="Walima Reception">Walima Reception</option>
+                                    <option value="Mehndi / Mayun Night">Mehndi / Mayun Night</option>
+                                    <option value="Nikkah / Engagement Shoot">Nikkah / Engagement Shoot</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="eventDate" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Primary Event Date *</label>
+                                <input type="date" id="eventDate" required
+                                       class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-stone-700 text-white focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="selectedPackage" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Preferred Package</label>
+                                <select id="selectedPackage"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-stone-700 text-white focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                                    <option value="Royal Gold Cinema (PKR 165,000)">Royal Gold Cinema (PKR 165,000)</option>
+                                    <option value="Silver Elegance (PKR 85,000)">Silver Elegance (PKR 85,000)</option>
+                                    <option value="Imperial Signature (PKR 260,000)">Imperial Signature (PKR 260,000)</option>
+                                    <option value="Custom Event & Decor Package">Custom Event & Decor Package</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="eventVenue" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Venue / City *</label>
+                                <input type="text" id="eventVenue" required placeholder="e.g., Grand Marquee, Gujrat"
+                                       class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-stone-700 text-white placeholder-stone-500 focus:outline-none focus:border-gold-500 transition-colors text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="eventNotes" class="block text-xs font-semibold uppercase tracking-wider text-stone-300 mb-2">Additional Requirements (Drone, Decor, Guest Count)</label>
+                            <textarea id="eventNotes" rows="3" placeholder="Tell us about your event schedule, venue lighting, or special requests..."
+                                      class="w-full px-4 py-3.5 rounded-xl bg-obsidian-950 border border-stone-700 text-white placeholder-stone-500 focus:outline-none focus:border-gold-500 transition-colors text-sm"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-calendar-plus"></i>
+                                Confirm Booking Request
+                            </button>
+                            <button type="button" id="sendEmailDirectBtn" class="py-4 px-6 rounded-2xl bg-obsidian-800 hover:bg-obsidian-700 text-white border border-stone-700 font-semibold text-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-envelope text-gold-400"></i>
+                                Send via Gmail
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Column: Live Booking Ledger & Studio Direct Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Saved Bookings Manager Card -->
+                    <div class="bg-obsidian-900 border border-stone-800 rounded-3xl p-6 sm:p-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-white">Your Scheduled Bookings</h3>
+                                <p class="text-xs text-stone-400">Saved locally for quick reference & dispatch</p>
+                            </div>
+                            <span id="bookingCountBadge" class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold">0 Booked</span>
+                        </div>
+
+                        <div id="bookingsList" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Direct Studio Contact Card -->
+                    <div id="contact" class="bg-gradient-to-br from-obsidian-900 to-obsidian-800 border border-gold-500/30 rounded-3xl p-6 sm:p-8">
+                        <span class="text-xs font-bold tracking-[0.2em] text-gold-400 uppercase">Visit Our Studio</span>
+                        <h3 class="font-serif text-2xl font-bold text-white mt-1 mb-5">Hammad Production HQ</h3>
+
+                        <div class="space-y-4 text-sm">
+                            <!-- Address -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-obsidian-950/70 border border-stone-800">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-stone-400 uppercase font-semibold">Studio Location</p>
+                                    <p class="text-white font-medium mt-0.5">Railway Road, Gujrat, Pakistan</p>
+                                    <a href="https://maps.google.com/?q=Railway+Road+Gujrat+Pakistan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-gold-400 hover:underline mt-1">
+                                        Open in Google Maps <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-obsidian-950/70 border border-stone-800">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-xs text-stone-400 uppercase font-semibold">Direct Phone & Inquiries</p>
+                                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                                        <a href="tel:0335603422" class="text-white font-bold text-base hover:text-gold-400 transition-colors">0335603422</a>
+                                        <button onclick="copyText('0335603422', 'Phone number')" class="px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-xs text-stone-300 border border-stone-700">
+                                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Gmail -->
+                            <div class="flex items-start gap-4 p-3.5 rounded-2xl bg-obsidian-950/70 border border-stone-800">
+                                <div class="w-10 h-10 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs text-stone-400 uppercase font-semibold">Official Gmail</p>
+                                    <div class="flex items-center justify-between gap-2 mt-0.5">
+                                        <a href="mailto:hammadaziz781@gmail.com" class="text-white font-medium truncate hover:text-gold-400 transition-colors">hammadaziz781@gmail.com</a>
+                                        <button onclick="copyText('hammadaziz781@gmail.com', 'Gmail address')" class="px-2.5 py-1 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 text-xs text-stone-300 border border-stone-700 shrink-0">
+                                            <i class="fa-regular fa-copy mr-1"></i>Copy
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-900 border-t border-stone-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian-950">
+                        <i class="fa-solid fa-camera-retro"></i>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold text-white block leading-none">HAMMAD PRODUCTION</span>
+                        <span class="text-xs text-stone-400">Railway Road, Gujrat • 0335603422</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-stone-400">
+                    <a href="mailto:hammadaziz781@gmail.com" class="hover:text-gold-400 transition-colors">hammadaziz781@gmail.com</a>
+                    <span>•</span>
+                    <a href="tel:0335603422" class="hover:text-gold-400 transition-colors">Call: 0335603422</a>
+                    <span>•</span>
+                    <span>Gujrat, Punjab, Pakistan</span>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-stone-800/80 text-center text-xs text-stone-500">
+                &copy; <span id="currentYear"></span> Hammad Production. All Rights Reserved. Crafted for Luxury Wedding & Event Storytelling.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Portfolio Lightbox Modal -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-obsidian-950/95 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-3xl w-full bg-obsidian-900 border border-stone-800 rounded-3xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" aria-label="Close Preview" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-obsidian-950/80 text-white hover:text-gold-400 flex items-center justify-center border border-stone-700">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Portfolio Preview" class="w-full max-h-[70vh] object-cover">
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 id="lightboxTitle" class="font-serif text-2xl font-bold text-white"></h3>
+                    <p id="lightboxSubtitle" class="text-xs text-stone-400 mt-1"></p>
+                </div>
+                <a href="#booking" onclick="closeLightbox()" class="px-5 py-2.5 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-xs text-center hover:brightness-110">
+                    Book Similar Style
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Application Script -->
+    <script>
+        // Set current year and minimum booking date (today)
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const eventDateInput = document.getElementById('eventDate');
+        if (eventDateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            eventDateInput.setAttribute('min', today);
+        }
+
+        // Custom Toast Notification System (No alert() used)
+        function showToast(title, message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const borderColor = type === 'success' ? 'border-gold-500/60' : 'border-red-500/60';
+            const iconClass = type === 'success' ? 'fa-circle-check text-gold-400' : 'fa-circle-exclamation text-red-400';
+
+            toast.className = `pointer-events-auto bg-obsidian-900/95 backdrop-blur-md border ${borderColor} rounded-2xl p-4 shadow-2xl transform transition-all duration-300 translate-y-2 opacity-0 flex items-start gap-3`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-lg mt-0.5"></i>
+                <div class="flex-1">
+                    <h4 class="text-sm font-bold text-white">${title}</h4>
+                    <p class="text-xs text-stone-300 mt-0.5 leading-relaxed">${message}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-stone-400 hover:text-white text-xs p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // Clipboard Copy Helper (Uses execCommand fallback for iframe compatibility)
+        function copyText(text, label) {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Copied to Clipboard', `${label} (${text}) is ready to paste.`);
+            } catch (err) {
+                showToast('Studio Info', `${label}: ${text}`);
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Portfolio Category Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-gold-500', 'text-obsidian-950');
+                    b.classList.add('bg-obsidian-800', 'text-stone-300');
+                });
+                btn.classList.remove('bg-obsidian-800', 'text-stone-300');
+                btn.classList.add('bg-gold-500', 'text-obsidian-950');
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Lightbox Preview Controls
+        function openLightbox(title, subtitle, imgUrl) {
+            document.getElementById('lightboxTitle').textContent = title;
+            document.getElementById('lightboxSubtitle').textContent = subtitle;
+            document.getElementById('lightboxImg').src = imgUrl;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox(event) {
+            if (!event || event.target.id === 'lightboxModal') {
+                document.getElementById('lightboxModal').classList.add('hidden');
+            }
+        }
+
+        // Package Pre-fill Function
+        function selectPackage(packageName) {
+            const selectEl = document.getElementById('selectedPackage');
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === packageName) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+            showToast('Package Selected', `${packageName} selected. Complete your wedding date below.`);
+        }
+
+        // LocalStorage Event Booking Management
+        const STORAGE_KEY = 'hammad_production_bookings_v1';
+
+        function getBookings() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveBookings(bookings) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
+            } catch (e) {
+                console.error('Storage unavailable', e);
+            }
+        }
+
+        function renderBookings() {
+            const bookings = getBookings();
+            const listEl = document.getElementById('bookingsList');
+            const badgeEl = document.getElementById('bookingCountBadge');
+            badgeEl.textContent = `${bookings.length} Booked`;
+
+            if (bookings.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-obsidian-950/60 border border-dashed border-stone-800">
+                        <i class="fa-regular fa-calendar text-2xl text-stone-600 mb-2"></i>
+                        <p class="text-xs text-stone-400">No wedding dates reserved yet. Submit the form to log an event booking.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = bookings.map((b, index) => `
+                <div class="p-4 rounded-2xl bg-obsidian-950 border border-stone-800 hover:border-gold-500/30 transition-all">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gold-400">${b.date}</span>
+                            <h4 class="text-sm font-bold text-white mt-0.5">${b.name} • ${b.eventType}</h4>
+                            <p class="text-xs text-stone-400 mt-1"><i class="fa-solid fa-location-dot text-gold-500 mr-1"></i>${b.venue}</p>
+                            <p class="text-[11px] text-stone-500 mt-0.5">${b.pkg} • ${b.phone}</p>
+                        </div>
+                        <button onclick="deleteBooking(${index})" title="Remove Booking" class="p-2 rounded-lg text-stone-500 hover:text-red-400 hover:bg-obsidian-900 transition-colors">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteBooking(index) {
+            const bookings = getBookings();
+            bookings.splice(index, 1);
+            saveBookings(bookings);
+            renderBookings();
+            showToast('Booking Removed', 'The event entry has been removed from your schedule.');
+        }
+
+        function buildEmailUrl(data) {
+            const subject = encodeURIComponent(`Wedding Booking Inquiry: ${data.name} (${data.date})`);
+            const body = encodeURIComponent(
+                `Assalam-o-Alaikum Hammad Production,\n\n` +
+                `I would like to book my wedding event with the following details:\n\n` +
+                `• Client Name: ${data.name}\n` +
+                `• Phone / WhatsApp: ${data.phone}\n` +
+                `• Event Type: ${data.eventType}\n` +
+                `• Event Date: ${data.date}\n` +
+                `• Selected Package: ${data.pkg}\n` +
+                `• Venue / City: ${data.venue}\n` +
+                `• Additional Notes: ${data.notes || 'None'}\n\n` +
+                `Studio Reference: Railway Road, Gujrat (0335603422)`
+            );
+            return `mailto:hammadaziz781@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        // Form Submission Handler
+        const bookingForm = document.getElementById('weddingBookingForm');
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const bookingData = {
+                name: document.getElementById('clientName').value.trim(),
+                phone: document.getElementById('clientPhone').value.trim(),
+                eventType: document.getElementById('eventType').value,
+                date: document.getElementById('eventDate').value,
+                pkg: document.getElementById('selectedPackage').value,
+                venue: document.getElementById('eventVenue').value.trim(),
+                notes: document.getElementById('eventNotes').value.trim()
+            };
+
+            const bookings = getBookings();
+            bookings.unshift(bookingData);
+            saveBookings(bookings);
+            renderBookings();
+
+            showToast(
+                'Wedding Date Reserved!',
+                `Thank you ${bookingData.name}. Your ${bookingData.eventType} on ${bookingData.date} is saved. Click "Send via Gmail" to email hammadaziz781@gmail.com directly.`
+            );
+
+            bookingForm.reset();
+        });
+
+        // Direct Gmail Trigger Button
+        document.getElementById('sendEmailDirectBtn').addEventListener('click', () => {
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const venue = document.getElementById('eventVenue').value.trim();
+
+            if (!name || !phone || !date || !venue) {
+                showToast('Missing Details', 'Please fill in your Name, Phone, Event Date, and Venue before sending via Gmail.', 'error');
+                return;
+            }
+
+            const bookingData = {
+                name,
+                phone,
+                eventType: document.getElementById('eventType').value,
+                date,
+                pkg: document.getElementById('selectedPackage').value,
+                venue,
+                notes: document.getElementById('eventNotes').value.trim()
+            };
+
+            window.location.href = buildEmailUrl(bookingData);
+        });
+
+        // Initialize bookings list on page load
+        renderBookings();
+    </script>
+</body>
+</html>
